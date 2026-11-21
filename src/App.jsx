@@ -1,6 +1,9 @@
 import { useState, useRef, useEffect, createContext, useContext } from 'react'
 import { Routes, Route, Link, useParams, useNavigate, useLocation, Navigate } from 'react-router-dom'
 import { supabase } from './supabase'
+import { Analytics } from '@vercel/analytics/react'
+import Listen, { ShortLink } from './Listen'
+import { LINKS } from './links'
 
 // ═══════════════════════════════════════════════════════
 // AUTH CONTEXT
@@ -1277,7 +1280,15 @@ export default function App() {
 
   return (
     <AuthProvider>
-      <AppShell cart={cart} addToCart={addToCart} removeFromCart={removeFromCart} />
+      <Routes>
+        {/* Link-in-bio page + short links: full screen, no site nav/footer */}
+        <Route path="/listen" element={<Listen />} />
+        {Object.keys(LINKS).map(name => (
+          <Route key={name} path={`/${name}`} element={<ShortLink name={name} />} />
+        ))}
+        <Route path="*" element={<AppShell cart={cart} addToCart={addToCart} removeFromCart={removeFromCart} />} />
+      </Routes>
+      <Analytics />
     </AuthProvider>
   )
 }
