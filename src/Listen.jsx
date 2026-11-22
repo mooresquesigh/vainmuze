@@ -62,7 +62,7 @@ export default function Listen() {
         <p style={{ ...label, color: muted, margin: '0 0 36px' }}>Songwriter — Portland, OR</p>
 
         {LATEST && (
-          <a href={LATEST.link} target="_blank" rel="noopener noreferrer"
+          <a href={LATEST.link}
             style={{ display: 'flex', alignItems: 'center', gap: '16px', textAlign: 'left', padding: '16px', marginBottom: '28px', background: 'rgba(200,169,110,0.06)', border: '1px solid rgba(200,169,110,0.3)', textDecoration: 'none', color: '#f0ece4' }}>
             {LATEST.cover && <img src={LATEST.cover} alt="" style={{ width: '64px', height: '64px', objectFit: 'cover', flexShrink: 0 }} />}
             <div style={{ minWidth: 0 }}>
