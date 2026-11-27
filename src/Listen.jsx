@@ -4,7 +4,7 @@ import { LINKS, SONGS, LATEST } from './links'
 import { supabase } from './supabase'
 
 const gold = '#c8a96e'
-const muted = '#7a7570'
+const muted = '#a8a29a'
 
 const page = {
   background: '#060608', color: '#f0ece4', minHeight: '100svh',

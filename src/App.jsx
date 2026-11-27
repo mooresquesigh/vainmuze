@@ -141,13 +141,13 @@ function Sidebar() {
   const SideLink = ({ to, label, sub, disabled }) => {
     const active = location.pathname + location.search === to || location.search === `?tab=${to.split('?tab=')[1]}`
     if (disabled) return (
-      <div style={{ display:"block", padding: sub ? "7px 24px 7px 36px" : "10px 24px", color:"#2a2a2a", fontSize:"10px", letterSpacing:"2px", textTransform:"uppercase", cursor:"default", display:"flex", justifyContent:"space-between", alignItems:"center" }}>
+      <div style={{ display:"block", padding: sub ? "7px 24px 7px 36px" : "10px 24px", color:"#6e6860", fontSize:"10px", letterSpacing:"2px", textTransform:"uppercase", cursor:"default", display:"flex", justifyContent:"space-between", alignItems:"center" }}>
         {label}
-        <span style={{ fontSize:"8px", letterSpacing:"1px", color:"#2a2a2a", background:"#111", padding:"2px 6px", borderRadius:"2px" }}>Soon</span>
+        <span style={{ fontSize:"8px", letterSpacing:"1px", color:"#6e6860", background:"#111", padding:"2px 6px", borderRadius:"2px" }}>Soon</span>
       </div>
     )
     return (
-      <Link to={to} style={{ display:"block", padding: sub ? "7px 24px 7px 36px" : "10px 24px", color:active?"#c8a96e":"#7a7570", textDecoration:"none", fontSize: sub ? "10px" : "11px", letterSpacing:"2px", textTransform:"uppercase", background:active?"rgba(200,169,110,0.06)":"transparent", borderLeft:active?"2px solid #c8a96e":"2px solid transparent" }}>
+      <Link to={to} style={{ display:"block", padding: sub ? "7px 24px 7px 36px" : "10px 24px", color:active?"#c8a96e":"#a8a29a", textDecoration:"none", fontSize: sub ? "10px" : "11px", letterSpacing:"2px", textTransform:"uppercase", background:active?"rgba(200,169,110,0.06)":"transparent", borderLeft:active?"2px solid #c8a96e":"2px solid transparent" }}>
         {label}
       </Link>
     )
@@ -163,7 +163,7 @@ function Sidebar() {
 
       {/* The Backstage — Artist Tools */}
       <div style={{ padding:"16px 0 8px", borderBottom:"1px solid #1a1a1a" }}>
-        <p style={{ fontSize:"9px", letterSpacing:"3px", textTransform:"uppercase", color:"#2a2a2a", padding:"0 24px", marginBottom:"6px" }}>The Backstage</p>
+        <p style={{ fontSize:"9px", letterSpacing:"3px", textTransform:"uppercase", color:"#6e6860", padding:"0 24px", marginBottom:"6px" }}>The Backstage</p>
         <SideLink to="/dashboard" label="Dashboard" />
         <SideLink to="/dashboard?tab=songs" label="My Music" sub />
         <SideLink to="/dashboard?tab=upload" label="Upload" sub />
@@ -174,7 +174,7 @@ function Sidebar() {
       {/* Admin — Platform Owner */}
       {isAdmin && (
         <div style={{ padding:"16px 0 8px", borderBottom:"1px solid #1a1a1a" }}>
-          <p style={{ fontSize:"9px", letterSpacing:"3px", textTransform:"uppercase", color:"#2a2a2a", padding:"0 24px", marginBottom:"6px" }}>Admin</p>
+          <p style={{ fontSize:"9px", letterSpacing:"3px", textTransform:"uppercase", color:"#6e6860", padding:"0 24px", marginBottom:"6px" }}>Admin</p>
           <SideLink to="/admin" label="Applications" />
           <SideLink to="/admin?view=artists" label="All Artists" sub disabled />
           <SideLink to="/admin?view=fans" label="Fans" sub disabled />
@@ -193,7 +193,7 @@ function Sidebar() {
             <span style={{ fontSize:"9px", letterSpacing:"2px", textTransform:"uppercase", color:artist.status==='approved'?"#48bb78":"#c8a96e" }}>{artist.status}</span>
           </div>
         )}
-        <button onClick={handleSignOut} style={{ width:"100%", padding:"9px", background:"transparent", border:"1px solid #222", color:"#7a7570", fontSize:"10px", letterSpacing:"2px", textTransform:"uppercase", cursor:"pointer" }}>Sign Out</button>
+        <button onClick={handleSignOut} style={{ width:"100%", padding:"9px", background:"transparent", border:"1px solid #222", color:"#a8a29a", fontSize:"10px", letterSpacing:"2px", textTransform:"uppercase", cursor:"pointer" }}>Sign Out</button>
       </div>
     </div>
   )
@@ -233,7 +233,7 @@ function Nav({ cart }) {
   )
 }
 
-const navLink = { color:"#7a7570", textDecoration:"none", fontSize:"12px", letterSpacing:"2px", textTransform:"uppercase" }
+const navLink = { color:"#a8a29a", textDecoration:"none", fontSize:"12px", letterSpacing:"2px", textTransform:"uppercase" }
 
 // ═══════════════════════════════════════════════════════
 // HOME
@@ -258,7 +258,7 @@ function Home({ addToCart, cart }) {
           <h1 style={{ fontFamily:"Georgia, serif", fontSize:"80px", fontWeight:"900", lineHeight:"0.95", marginBottom:"24px" }}>
             Raw.<br/><em style={{ color:"#c8a96e" }}>Unhinged.</em><br/>Real.
           </h1>
-          <p style={{ fontSize:"15px", lineHeight:"1.7", color:"#7a7570", maxWidth:"460px", marginBottom:"48px" }}>VainMuze is a home for independent artists and the people who love real music. No gatekeepers. No algorithms deciding what you hear. Just music, community, and creative freedom.</p>
+          <p style={{ fontSize:"15px", lineHeight:"1.7", color:"#a8a29a", maxWidth:"460px", marginBottom:"48px" }}>VainMuze is a home for independent artists and the people who love real music. No gatekeepers. No algorithms deciding what you hear. Just music, community, and creative freedom.</p>
           <div style={{ display:"flex", gap:"20px", flexWrap:"wrap" }}>
             <Link to="/store" style={{ padding:"14px 36px", background:"#c8a96e", color:"#060608", fontSize:"12px", letterSpacing:"3px", textTransform:"uppercase", textDecoration:"none", fontWeight:"bold" }}>Discover Music</Link>
             <Link to="/artist/signup" style={{ padding:"14px 36px", background:"transparent", border:"1px solid #c8a96e", color:"#c8a96e", fontSize:"12px", letterSpacing:"3px", textTransform:"uppercase", textDecoration:"none" }}>Share Your Music</Link>
@@ -281,7 +281,7 @@ function Home({ addToCart, cart }) {
                 onMouseLeave={e => e.currentTarget.style.background="rgba(255,255,255,0.02)"}>
                 <div style={{ fontSize:"36px", marginBottom:"20px" }}>{item.icon}</div>
                 <h3 style={{ fontFamily:"Georgia, serif", fontSize:"24px", fontWeight:"700", marginBottom:"16px" }}>{item.title}</h3>
-                <p style={{ fontSize:"14px", lineHeight:"1.8", color:"#7a7570", marginBottom:"28px" }}>{item.desc}</p>
+                <p style={{ fontSize:"14px", lineHeight:"1.8", color:"#a8a29a", marginBottom:"28px" }}>{item.desc}</p>
                 <Link to={item.link} style={{ fontSize:"11px", letterSpacing:"3px", textTransform:"uppercase", color:"#c8a96e", textDecoration:"none", borderBottom:"1px solid #c8a96e", paddingBottom:"2px" }}>{item.cta} →</Link>
               </div>
             ))}
@@ -294,7 +294,7 @@ function Home({ addToCart, cart }) {
           <p style={{ fontSize:"10px", letterSpacing:"5px", textTransform:"uppercase", color:"#c8a96e", marginBottom:"12px" }}>Fresh Tracks</p>
           <div style={{ display:"flex", justifyContent:"space-between", alignItems:"flex-end", marginBottom:"48px" }}>
             <h2 style={{ fontFamily:"Georgia, serif", fontSize:"42px", fontWeight:"700" }}>Featured Music</h2>
-            <Link to="/store" style={{ fontSize:"11px", letterSpacing:"3px", textTransform:"uppercase", color:"#7a7570", textDecoration:"none", borderBottom:"1px solid #7a7570", paddingBottom:"2px" }}>View All →</Link>
+            <Link to="/store" style={{ fontSize:"11px", letterSpacing:"3px", textTransform:"uppercase", color:"#a8a29a", textDecoration:"none", borderBottom:"1px solid #a8a29a", paddingBottom:"2px" }}>View All →</Link>
           </div>
           <div style={{ display:"grid", gridTemplateColumns:"repeat(3, 1fr)", gap:"16px" }}>
             {songs.map((song, i) => (
@@ -302,10 +302,10 @@ function Home({ addToCart, cart }) {
                 onMouseEnter={e => e.currentTarget.style.borderColor="rgba(200,169,110,0.3)"}
                 onMouseLeave={e => e.currentTarget.style.borderColor="rgba(255,255,255,0.06)"}>
                 <div style={{ fontFamily:"Georgia, serif", fontSize:"56px", color:"rgba(200,169,110,0.1)", lineHeight:"1", marginBottom:"16px" }}>0{i+1}</div>
-                <div style={{ fontSize:"10px", letterSpacing:"4px", textTransform:"uppercase", color:"#8a6f3f", marginBottom:"8px" }}>{song.genre}</div>
+                <div style={{ fontSize:"10px", letterSpacing:"4px", textTransform:"uppercase", color:"#b8975a", marginBottom:"8px" }}>{song.genre}</div>
                 <h3 style={{ fontFamily:"Georgia, serif", fontSize:"20px", fontWeight:"700", marginBottom:"4px" }}>{song.title}</h3>
-                {song.artist && <Link to={`/artists/${song.artist.slug}`} style={{ fontSize:"11px", color:"#7a7570", textDecoration:"none" }}>{song.artist.name}</Link>}
-                <p style={{ fontSize:"12px", color:"#7a7570", margin:"8px 0 16px" }}>{song.duration}</p>
+                {song.artist && <Link to={`/artists/${song.artist.slug}`} style={{ fontSize:"11px", color:"#a8a29a", textDecoration:"none" }}>{song.artist.name}</Link>}
+                <p style={{ fontSize:"12px", color:"#a8a29a", margin:"8px 0 16px" }}>{song.duration}</p>
                 <div style={{ marginBottom:"16px" }}>
                   <AudioPlayer song={song} currentPlaying={homePlaying} setCurrentPlaying={setHomePlaying} />
                 </div>
@@ -325,7 +325,7 @@ function Home({ addToCart, cart }) {
       <div style={{ padding:"100px 48px", background:"#0d0d12", borderTop:"1px solid rgba(200,169,110,0.1)", borderBottom:"1px solid rgba(200,169,110,0.1)" }}>
         <div style={{ maxWidth:"800px", margin:"0 auto", textAlign:"center" }}>
           <h2 style={{ fontFamily:"Georgia, serif", fontSize:"48px", fontWeight:"900", lineHeight:"1.1", marginBottom:"24px" }}>Music is better<br/><em style={{ color:"#c8a96e" }}>together</em></h2>
-          <p style={{ fontSize:"16px", lineHeight:"1.8", color:"#7a7570", marginBottom:"48px" }}>VainMuze is more than a store. It is a growing community of artists, fans, collaborators, and music lovers who believe independent voices deserve to be heard. Join us.</p>
+          <p style={{ fontSize:"16px", lineHeight:"1.8", color:"#a8a29a", marginBottom:"48px" }}>VainMuze is more than a store. It is a growing community of artists, fans, collaborators, and music lovers who believe independent voices deserve to be heard. Join us.</p>
           <div style={{ display:"flex", gap:"16px", justifyContent:"center", flexWrap:"wrap" }}>
             <Link to="/store" style={{ padding:"14px 36px", background:"#c8a96e", color:"#060608", fontSize:"12px", letterSpacing:"3px", textTransform:"uppercase", textDecoration:"none", fontWeight:"bold" }}>Discover Music</Link>
             <Link to="/artist/signup" style={{ padding:"14px 36px", background:"transparent", border:"1px solid rgba(200,169,110,0.4)", color:"#c8a96e", fontSize:"12px", letterSpacing:"3px", textTransform:"uppercase", textDecoration:"none" }}>Join as Artist</Link>
@@ -367,7 +367,7 @@ function Store({ addToCart, cart, removeFromCart }) {
           <h1 style={{ fontFamily:"Georgia, serif", fontSize:"48px", fontWeight:"900" }}>All Tracks</h1>
           <div style={{ display:"flex", gap:"12px" }}>
             {["store","cart"].map(v => (
-              <button key={v} onClick={() => setView(v)} style={{ padding:"8px 20px", background:view===v?"#c8a96e":"transparent", color:view===v?"#060608":"#7a7570", border:"1px solid", borderColor:view===v?"#c8a96e":"#333", fontSize:"11px", letterSpacing:"2px", textTransform:"uppercase", cursor:"pointer" }}>
+              <button key={v} onClick={() => setView(v)} style={{ padding:"8px 20px", background:view===v?"#c8a96e":"transparent", color:view===v?"#060608":"#a8a29a", border:"1px solid", borderColor:view===v?"#c8a96e":"#333", fontSize:"11px", letterSpacing:"2px", textTransform:"uppercase", cursor:"pointer" }}>
                 {v==="cart" ? `Cart (${cart.length})` : "Store"}
               </button>
             ))}
@@ -375,21 +375,21 @@ function Store({ addToCart, cart, removeFromCart }) {
         </div>
 
         {view === "store" && (
-          loading ? <p style={{ color:"#7a7570", textAlign:"center", padding:"60px" }}>Loading tracks...</p> :
+          loading ? <p style={{ color:"#a8a29a", textAlign:"center", padding:"60px" }}>Loading tracks...</p> :
           <div style={{ display:"grid", gridTemplateColumns:"repeat(auto-fill, minmax(280px, 1fr))", gap:"16px" }}>
             {songs.map(song => (
               <div key={song.id} style={{ background:"rgba(255,255,255,0.02)", border:"1px solid rgba(255,255,255,0.06)", padding:"32px", borderRadius:"4px" }}>
-                <div style={{ fontSize:"10px", letterSpacing:"4px", textTransform:"uppercase", color:"#8a6f3f", marginBottom:"6px" }}>{song.genre}</div>
+                <div style={{ fontSize:"10px", letterSpacing:"4px", textTransform:"uppercase", color:"#b8975a", marginBottom:"6px" }}>{song.genre}</div>
                 <h3 style={{ fontFamily:"Georgia, serif", fontSize:"20px", fontWeight:"700", marginBottom:"4px" }}>{song.title}</h3>
-                {song.artist && <Link to={`/artists/${song.artist.slug}`} style={{ fontSize:"11px", color:"#7a7570", textDecoration:"none" }}>{song.artist.name}</Link>}
-                <p style={{ fontSize:"12px", color:"#7a7570", margin:"6px 0 12px" }}>{song.duration}</p>
+                {song.artist && <Link to={`/artists/${song.artist.slug}`} style={{ fontSize:"11px", color:"#a8a29a", textDecoration:"none" }}>{song.artist.name}</Link>}
+                <p style={{ fontSize:"12px", color:"#a8a29a", margin:"6px 0 12px" }}>{song.duration}</p>
                 <div style={{ marginBottom:"16px" }}>
                   <AudioPlayer song={song} currentPlaying={currentPlaying} setCurrentPlaying={setCurrentPlaying} />
                 </div>
                 <div style={{ display:"flex", justifyContent:"space-between", alignItems:"center" }}>
                   <span style={{ fontFamily:"Georgia, serif", fontSize:"24px", color:"#c8a96e" }}>${song.price}</span>
                   <button onClick={() => addToCart(song)} disabled={!!cart.find(s => s.id === song.id)}
-                    style={{ padding:"10px 20px", background:cart.find(s => s.id === song.id)?"#333":"#c8a96e", color:cart.find(s => s.id === song.id)?"#7a7570":"#060608", border:"none", fontSize:"11px", cursor:"pointer", fontWeight:"bold" }}>
+                    style={{ padding:"10px 20px", background:cart.find(s => s.id === song.id)?"#333":"#c8a96e", color:cart.find(s => s.id === song.id)?"#a8a29a":"#060608", border:"none", fontSize:"11px", cursor:"pointer", fontWeight:"bold" }}>
                     {cart.find(s => s.id === song.id) ? "Added" : "+ Add"}
                   </button>
                 </div>
@@ -400,17 +400,17 @@ function Store({ addToCart, cart, removeFromCart }) {
 
         {view === "cart" && (
           <div>
-            {cart.length === 0 ? <p style={{ color:"#7a7570", textAlign:"center", padding:"60px" }}>Your cart is empty</p> : (
+            {cart.length === 0 ? <p style={{ color:"#a8a29a", textAlign:"center", padding:"60px" }}>Your cart is empty</p> : (
               <div>
                 {cart.map(song => (
                   <div key={song.id} style={{ display:"flex", justifyContent:"space-between", alignItems:"center", padding:"20px", background:"rgba(255,255,255,0.02)", border:"1px solid rgba(255,255,255,0.06)", marginBottom:"8px", borderRadius:"4px" }}>
                     <div>
                       <p style={{ margin:0, fontFamily:"Georgia, serif", fontSize:"18px", fontWeight:"bold" }}>{song.title}</p>
-                      <p style={{ margin:0, color:"#7a7570", fontSize:"12px" }}>{song.genre}</p>
+                      <p style={{ margin:0, color:"#a8a29a", fontSize:"12px" }}>{song.genre}</p>
                     </div>
                     <div style={{ display:"flex", gap:"20px", alignItems:"center" }}>
                       <span style={{ color:"#c8a96e", fontFamily:"Georgia, serif", fontSize:"22px" }}>${song.price}</span>
-                      <button onClick={() => removeFromCart(song.id)} style={{ background:"transparent", color:"#9b2c2c", border:"1px solid #9b2c2c", padding:"6px 12px", fontSize:"11px", cursor:"pointer" }}>Remove</button>
+                      <button onClick={() => removeFromCart(song.id)} style={{ background:"transparent", color:"#e06060", border:"1px solid #9b2c2c", padding:"6px 12px", fontSize:"11px", cursor:"pointer" }}>Remove</button>
                     </div>
                   </div>
                 ))}
@@ -442,9 +442,9 @@ function About() {
         <h1 style={{ fontFamily:"Georgia, serif", fontSize:"64px", fontWeight:"900", lineHeight:"1.1", marginBottom:"48px" }}>Twenty years of<br/><em style={{ color:"#c8a96e" }}>unfiltered sound</em></h1>
         <div style={{ display:"grid", gridTemplateColumns:"1fr 1fr", gap:"60px", alignItems:"start" }}>
           <div>
-            <p style={{ fontSize:"16px", lineHeight:"1.9", color:"#7a7570", marginBottom:"24px" }}>A Portland songwriter and producer, rooted in the beautiful Pacific Northwest. For two decades I have been writing songs that do not apologize.</p>
-            <p style={{ fontSize:"16px", lineHeight:"1.9", color:"#7a7570", marginBottom:"24px" }}>Dark pop that haunts. Blues that aches. Folk-blues for the long road home. Cinematic pop and instrumentals for moments that deserve a score.</p>
-            <p style={{ fontSize:"16px", lineHeight:"1.9", color:"#7a7570" }}>VainMuze started as an artist name. Now it is becoming a platform where independent voices sell their music directly, without gatekeepers.</p>
+            <p style={{ fontSize:"16px", lineHeight:"1.9", color:"#a8a29a", marginBottom:"24px" }}>A Portland songwriter and producer, rooted in the beautiful Pacific Northwest. For two decades I have been writing songs that do not apologize.</p>
+            <p style={{ fontSize:"16px", lineHeight:"1.9", color:"#a8a29a", marginBottom:"24px" }}>Dark pop that haunts. Blues that aches. Folk-blues for the long road home. Cinematic pop and instrumentals for moments that deserve a score.</p>
+            <p style={{ fontSize:"16px", lineHeight:"1.9", color:"#a8a29a" }}>VainMuze started as an artist name. Now it is becoming a platform where independent voices sell their music directly, without gatekeepers.</p>
           </div>
           <div style={{ position:"relative" }}>
             <div style={{ position:"absolute", inset:"-16px", border:"1px solid rgba(200,169,110,0.2)", transform:"rotate(2deg)" }}></div>
@@ -474,9 +474,9 @@ function Artists() {
       <div style={{ maxWidth:"1100px", margin:"0 auto", padding:"60px 48px" }}>
         <p style={{ fontSize:"10px", letterSpacing:"5px", textTransform:"uppercase", color:"#c8a96e", marginBottom:"12px", textAlign:"center" }}>The Community</p>
         <h1 style={{ fontFamily:"Georgia, serif", fontSize:"64px", fontWeight:"900", lineHeight:"1.1", marginBottom:"24px", textAlign:"center" }}>Independent<br/><em style={{ color:"#c8a96e" }}>Artists</em></h1>
-        <p style={{ fontSize:"16px", color:"#7a7570", maxWidth:"560px", margin:"0 auto 80px", lineHeight:"1.8", textAlign:"center" }}>Every artist here built their sound outside the system. No labels. No gatekeepers. Just music made because it had to be made.</p>
+        <p style={{ fontSize:"16px", color:"#a8a29a", maxWidth:"560px", margin:"0 auto 80px", lineHeight:"1.8", textAlign:"center" }}>Every artist here built their sound outside the system. No labels. No gatekeepers. Just music made because it had to be made.</p>
 
-        {loading ? <p style={{ color:"#7a7570", textAlign:"center", padding:"40px" }}>Loading artists...</p> : (
+        {loading ? <p style={{ color:"#a8a29a", textAlign:"center", padding:"40px" }}>Loading artists...</p> : (
           <div style={{ display:"grid", gridTemplateColumns:"repeat(auto-fill, minmax(300px, 1fr))", gap:"16px", marginBottom:"80px" }}>
             {artists.map(artist => (
               <Link key={artist.id} to={`/artists/${artist.slug}`} style={{ textDecoration:"none" }}>
@@ -494,11 +494,11 @@ function Artists() {
                   <div style={{ padding:"24px" }}>
                     <div style={{ display:"flex", gap:"8px", flexWrap:"wrap", marginBottom:"12px" }}>
                       {(artist.genres || []).map(g => (
-                        <span key={g} style={{ fontSize:"9px", letterSpacing:"2px", textTransform:"uppercase", color:"#8a6f3f", background:"rgba(200,169,110,0.08)", padding:"3px 8px", borderRadius:"2px" }}>{g}</span>
+                        <span key={g} style={{ fontSize:"9px", letterSpacing:"2px", textTransform:"uppercase", color:"#b8975a", background:"rgba(200,169,110,0.08)", padding:"3px 8px", borderRadius:"2px" }}>{g}</span>
                       ))}
                     </div>
                     <h3 style={{ fontFamily:"Georgia, serif", fontSize:"24px", fontWeight:"700", color:"#f0ece4", marginBottom:"4px" }}>{artist.name}</h3>
-                    <p style={{ fontSize:"12px", color:"#7a7570", marginBottom:"12px" }}>{artist.location}{artist.established ? ` — Est. ${artist.established}` : ''}</p>
+                    <p style={{ fontSize:"12px", color:"#a8a29a", marginBottom:"12px" }}>{artist.location}{artist.established ? ` — Est. ${artist.established}` : ''}</p>
                     <p style={{ fontSize:"13px", color:"#c8a96e", letterSpacing:"2px", textTransform:"uppercase" }}>
                       {artist.songs?.[0]?.count || 0} Tracks →
                     </p>
@@ -515,7 +515,7 @@ function Artists() {
               <div key={title} style={{ padding:"40px 32px", background:"rgba(255,255,255,0.02)", border:"1px solid rgba(255,255,255,0.06)", borderRadius:"4px" }}>
                 <div style={{ fontSize:"28px", marginBottom:"16px" }}>{icon}</div>
                 <h3 style={{ fontFamily:"Georgia, serif", fontSize:"20px", fontWeight:"700", marginBottom:"12px" }}>{title}</h3>
-                <p style={{ fontSize:"14px", color:"#7a7570", lineHeight:"1.7", margin:0 }}>{text}</p>
+                <p style={{ fontSize:"14px", color:"#a8a29a", lineHeight:"1.7", margin:0 }}>{text}</p>
               </div>
             ))}
           </div>
@@ -551,12 +551,12 @@ function ArtistProfile({ addToCart, cart }) {
     fetchData()
   }, [artistId])
 
-  if (loading) return <div style={{ background:"#060608", minHeight:"100vh", display:"flex", alignItems:"center", justifyContent:"center" }}><p style={{ color:"#7a7570" }}>Loading...</p></div>
+  if (loading) return <div style={{ background:"#060608", minHeight:"100vh", display:"flex", alignItems:"center", justifyContent:"center" }}><p style={{ color:"#a8a29a" }}>Loading...</p></div>
 
   if (!artist) return (
     <div style={{ background:"#060608", minHeight:"100vh", color:"#f0ece4", display:"flex", flexDirection:"column", alignItems:"center", justifyContent:"center" }}>
       <h1 style={{ fontFamily:"Georgia, serif", fontSize:"48px", color:"#c8a96e", marginBottom:"24px" }}>Artist not found</h1>
-      <Link to="/artists" style={{ color:"#7a7570", textDecoration:"none", letterSpacing:"3px", textTransform:"uppercase", fontSize:"12px" }}>← Back to Artists</Link>
+      <Link to="/artists" style={{ color:"#a8a29a", textDecoration:"none", letterSpacing:"3px", textTransform:"uppercase", fontSize:"12px" }}>← Back to Artists</Link>
     </div>
   )
 
@@ -571,10 +571,10 @@ function ArtistProfile({ addToCart, cart }) {
         )}
         <div style={{ position:"absolute", inset:0, background:"linear-gradient(to right, rgba(6,6,8,1) 40%, transparent 70%)" }}></div>
         <div style={{ position:"relative", zIndex:2, padding:"0 48px 60px", maxWidth:"580px" }}>
-          <Link to="/artists" style={{ fontSize:"11px", letterSpacing:"3px", textTransform:"uppercase", color:"#7a7570", textDecoration:"none", display:"block", marginBottom:"24px" }}>← All Artists</Link>
+          <Link to="/artists" style={{ fontSize:"11px", letterSpacing:"3px", textTransform:"uppercase", color:"#a8a29a", textDecoration:"none", display:"block", marginBottom:"24px" }}>← All Artists</Link>
           <div style={{ display:"flex", gap:"8px", flexWrap:"wrap", marginBottom:"16px" }}>
             {(artist.genres || []).map(g => (
-              <span key={g} style={{ fontSize:"9px", letterSpacing:"2px", textTransform:"uppercase", color:"#8a6f3f", background:"rgba(200,169,110,0.08)", padding:"3px 8px", borderRadius:"2px" }}>{g}</span>
+              <span key={g} style={{ fontSize:"9px", letterSpacing:"2px", textTransform:"uppercase", color:"#b8975a", background:"rgba(200,169,110,0.08)", padding:"3px 8px", borderRadius:"2px" }}>{g}</span>
             ))}
           </div>
           <h1 style={{ fontFamily:"Georgia, serif", fontSize:"72px", fontWeight:"900", lineHeight:"0.95", marginBottom:"16px" }}>{artist.name}</h1>
@@ -586,16 +586,16 @@ function ArtistProfile({ addToCart, cart }) {
         {(artist.bio1 || artist.bio2 || artist.bio3) && (
           <div style={{ marginBottom:"80px" }}>
             <p style={{ fontSize:"10px", letterSpacing:"5px", textTransform:"uppercase", color:"#c8a96e", marginBottom:"24px" }}>About</p>
-            {artist.bio1 && <p style={{ fontSize:"16px", lineHeight:"1.9", color:"#7a7570", marginBottom:"20px" }}>{artist.bio1}</p>}
-            {artist.bio2 && <p style={{ fontSize:"16px", lineHeight:"1.9", color:"#7a7570", marginBottom:"20px" }}>{artist.bio2}</p>}
-            {artist.bio3 && <p style={{ fontSize:"16px", lineHeight:"1.9", color:"#7a7570" }}>{artist.bio3}</p>}
+            {artist.bio1 && <p style={{ fontSize:"16px", lineHeight:"1.9", color:"#a8a29a", marginBottom:"20px" }}>{artist.bio1}</p>}
+            {artist.bio2 && <p style={{ fontSize:"16px", lineHeight:"1.9", color:"#a8a29a", marginBottom:"20px" }}>{artist.bio2}</p>}
+            {artist.bio3 && <p style={{ fontSize:"16px", lineHeight:"1.9", color:"#a8a29a" }}>{artist.bio3}</p>}
           </div>
         )}
 
         <p style={{ fontSize:"10px", letterSpacing:"5px", textTransform:"uppercase", color:"#c8a96e", marginBottom:"12px" }}>Tracks</p>
         <h2 style={{ fontFamily:"Georgia, serif", fontSize:"36px", fontWeight:"700", marginBottom:"40px" }}>Music by {artist.name}</h2>
         {songs.length === 0 ? (
-          <p style={{ color:"#7a7570" }}>No tracks yet.</p>
+          <p style={{ color:"#a8a29a" }}>No tracks yet.</p>
         ) : (
           <div style={{ display:"grid", gridTemplateColumns:"repeat(auto-fill, minmax(280px, 1fr))", gap:"16px" }}>
             {songs.map((song, i) => (
@@ -603,16 +603,16 @@ function ArtistProfile({ addToCart, cart }) {
                 onMouseEnter={e => e.currentTarget.style.borderColor="rgba(200,169,110,0.3)"}
                 onMouseLeave={e => e.currentTarget.style.borderColor="rgba(255,255,255,0.06)"}>
                 <div style={{ fontFamily:"Georgia, serif", fontSize:"48px", color:"rgba(200,169,110,0.1)", lineHeight:"1", marginBottom:"12px" }}>{String(i+1).padStart(2,'0')}</div>
-                <div style={{ fontSize:"10px", letterSpacing:"4px", textTransform:"uppercase", color:"#8a6f3f", marginBottom:"6px" }}>{song.genre}</div>
+                <div style={{ fontSize:"10px", letterSpacing:"4px", textTransform:"uppercase", color:"#b8975a", marginBottom:"6px" }}>{song.genre}</div>
                 <h3 style={{ fontFamily:"Georgia, serif", fontSize:"20px", fontWeight:"700", marginBottom:"6px" }}>{song.title}</h3>
-                <p style={{ fontSize:"12px", color:"#7a7570", marginBottom:"16px" }}>{song.duration}</p>
+                <p style={{ fontSize:"12px", color:"#a8a29a", marginBottom:"16px" }}>{song.duration}</p>
                 <div style={{ marginBottom:"16px" }}>
                   <AudioPlayer song={song} currentPlaying={profilePlaying} setCurrentPlaying={setProfilePlaying} />
                 </div>
                 <div style={{ display:"flex", justifyContent:"space-between", alignItems:"center" }}>
                   <span style={{ fontFamily:"Georgia, serif", fontSize:"24px", color:"#c8a96e" }}>${song.price}</span>
                   <button onClick={() => addToCart(song)} disabled={!!cart.find(s => s.id === song.id)}
-                    style={{ padding:"10px 20px", background:cart.find(s => s.id === song.id)?"#333":"#c8a96e", color:cart.find(s => s.id === song.id)?"#7a7570":"#060608", border:"none", fontSize:"11px", cursor:"pointer", fontWeight:"bold" }}>
+                    style={{ padding:"10px 20px", background:cart.find(s => s.id === song.id)?"#333":"#c8a96e", color:cart.find(s => s.id === song.id)?"#a8a29a":"#060608", border:"none", fontSize:"11px", cursor:"pointer", fontWeight:"bold" }}>
                     {cart.find(s => s.id === song.id) ? "Added" : "+ Add"}
                   </button>
                 </div>
@@ -683,8 +683,8 @@ function ArtistSignup() {
     <div style={{ background:"#060608", minHeight:"100vh", color:"#f0ece4", display:"flex", flexDirection:"column", alignItems:"center", justifyContent:"center", padding:"48px", textAlign:"center" }}>
       <div style={{ fontSize:"64px", marginBottom:"24px" }}>🎵</div>
       <h1 style={{ fontFamily:"Georgia, serif", fontSize:"48px", color:"#c8a96e", marginBottom:"16px" }}>Application Submitted</h1>
-      <p style={{ fontSize:"18px", color:"#7a7570", maxWidth:"480px", lineHeight:"1.8", marginBottom:"16px" }}>Your artist profile is pending review. We'll approve it shortly.</p>
-      <p style={{ fontSize:"14px", color:"#7a7570", maxWidth:"480px", lineHeight:"1.8", marginBottom:"48px" }}>Please check your email to confirm your account, then log in once you're approved.</p>
+      <p style={{ fontSize:"18px", color:"#a8a29a", maxWidth:"480px", lineHeight:"1.8", marginBottom:"16px" }}>Your artist profile is pending review. We'll approve it shortly.</p>
+      <p style={{ fontSize:"14px", color:"#a8a29a", maxWidth:"480px", lineHeight:"1.8", marginBottom:"48px" }}>Please check your email to confirm your account, then log in once you're approved.</p>
       <Link to="/" style={{ padding:"14px 36px", background:"#c8a96e", color:"#060608", fontSize:"12px", letterSpacing:"3px", textTransform:"uppercase", textDecoration:"none", fontWeight:"bold" }}>Back to Home</Link>
     </div>
   )
@@ -741,7 +741,7 @@ function ArtistSignup() {
             <div style={{ display:"flex", flexWrap:"wrap", gap:"8px", marginTop:"8px" }}>
               {GENRE_OPTIONS.map(g => (
                 <button key={g} type="button" onClick={() => toggleGenre(g)}
-                  style={{ padding:"8px 16px", background:genres.includes(g)?"#c8a96e":"transparent", color:genres.includes(g)?"#060608":"#7a7570", border:`1px solid ${genres.includes(g)?"#c8a96e":"#333"}`, fontSize:"11px", letterSpacing:"1px", cursor:"pointer", borderRadius:"2px" }}>
+                  style={{ padding:"8px 16px", background:genres.includes(g)?"#c8a96e":"transparent", color:genres.includes(g)?"#060608":"#a8a29a", border:`1px solid ${genres.includes(g)?"#c8a96e":"#333"}`, fontSize:"11px", letterSpacing:"1px", cursor:"pointer", borderRadius:"2px" }}>
                   {g}
                 </button>
               ))}
@@ -755,7 +755,7 @@ function ArtistSignup() {
             {loading ? "Submitting..." : "Submit Application"}
           </button>
 
-          <p style={{ textAlign:"center", marginTop:"24px", fontSize:"13px", color:"#7a7570" }}>
+          <p style={{ textAlign:"center", marginTop:"24px", fontSize:"13px", color:"#a8a29a" }}>
             Already have an account? <Link to="/artist/login" style={{ color:"#c8a96e", textDecoration:"none" }}>Sign in</Link>
           </p>
         </form>
@@ -810,7 +810,7 @@ function ArtistLogin() {
             {loading ? "Signing in..." : "Sign In"}
           </button>
 
-          <p style={{ textAlign:"center", marginTop:"24px", fontSize:"13px", color:"#7a7570" }}>
+          <p style={{ textAlign:"center", marginTop:"24px", fontSize:"13px", color:"#a8a29a" }}>
             New artist? <Link to="/artist/signup" style={{ color:"#c8a96e", textDecoration:"none" }}>Apply here</Link>
           </p>
         </form>
@@ -859,12 +859,12 @@ function ArtistDashboard() {
     setSongs(data || [])
   }
 
-  if (authLoading) return <div style={{ background:"#060608", minHeight:"100vh", display:"flex", alignItems:"center", justifyContent:"center" }}><p style={{ color:"#7a7570" }}>Loading...</p></div>
+  if (authLoading) return <div style={{ background:"#060608", minHeight:"100vh", display:"flex", alignItems:"center", justifyContent:"center" }}><p style={{ color:"#a8a29a" }}>Loading...</p></div>
   if (!user) return <Navigate to="/artist/login" />
   if (!artist) return (
     <div style={{ background:"#060608", minHeight:"100vh", color:"#f0ece4", display:"flex", flexDirection:"column", alignItems:"center", justifyContent:"center", textAlign:"center", padding:"48px" }}>
       <h2 style={{ fontFamily:"Georgia, serif", fontSize:"32px", color:"#c8a96e", marginBottom:"16px" }}>Application Pending</h2>
-      <p style={{ color:"#7a7570", maxWidth:"400px", lineHeight:"1.8" }}>Your artist application is under review. You'll be able to access your dashboard once approved. Please also confirm your email if you haven't yet.</p>
+      <p style={{ color:"#a8a29a", maxWidth:"400px", lineHeight:"1.8" }}>Your artist application is under review. You'll be able to access your dashboard once approved. Please also confirm your email if you haven't yet.</p>
     </div>
   )
 
@@ -952,12 +952,12 @@ function ArtistDashboard() {
             <h1 style={{ fontFamily:"Georgia, serif", fontSize:"42px", fontWeight:"900" }}>{artist.name}</h1>
             <span style={{ fontSize:"11px", letterSpacing:"2px", textTransform:"uppercase", padding:"4px 12px", background:artist.status==='approved'?"rgba(72,187,120,0.15)":"rgba(200,169,110,0.1)", color:artist.status==='approved'?"#48bb78":"#c8a96e", borderRadius:"2px" }}>{artist.status}</span>
           </div>
-          <Link to={`/artists/${artist.slug}`} style={{ fontSize:"11px", letterSpacing:"3px", textTransform:"uppercase", color:"#7a7570", textDecoration:"none", borderBottom:"1px solid #7a7570", paddingBottom:"2px" }}>View Public Profile →</Link>
+          <Link to={`/artists/${artist.slug}`} style={{ fontSize:"11px", letterSpacing:"3px", textTransform:"uppercase", color:"#a8a29a", textDecoration:"none", borderBottom:"1px solid #a8a29a", paddingBottom:"2px" }}>View Public Profile →</Link>
         </div>
 
         <div style={{ display:"flex", gap:"8px", marginBottom:"40px" }}>
           {['songs','upload','profile'].map(v => (
-            <button key={v} onClick={() => setView(v)} style={{ padding:"10px 24px", background:view===v?"#c8a96e":"transparent", color:view===v?"#060608":"#7a7570", border:`1px solid ${view===v?"#c8a96e":"#333"}`, fontSize:"11px", letterSpacing:"2px", textTransform:"uppercase", cursor:"pointer" }}>
+            <button key={v} onClick={() => setView(v)} style={{ padding:"10px 24px", background:view===v?"#c8a96e":"transparent", color:view===v?"#060608":"#a8a29a", border:`1px solid ${view===v?"#c8a96e":"#333"}`, fontSize:"11px", letterSpacing:"2px", textTransform:"uppercase", cursor:"pointer" }}>
               {v==='songs'?"My Tracks":v==='upload'?"Upload Track":"Edit Profile"}
             </button>
           ))}
@@ -968,7 +968,7 @@ function ArtistDashboard() {
             <h2 style={{ fontFamily:"Georgia, serif", fontSize:"28px", fontWeight:"700", marginBottom:"24px" }}>My Tracks ({songs.length})</h2>
             {songs.length === 0 ? (
               <div style={{ textAlign:"center", padding:"60px", border:"1px dashed #333", borderRadius:"4px" }}>
-                <p style={{ color:"#7a7570", marginBottom:"16px" }}>No tracks yet. Upload your first song!</p>
+                <p style={{ color:"#a8a29a", marginBottom:"16px" }}>No tracks yet. Upload your first song!</p>
                 <button onClick={() => setView('upload')} style={{ padding:"12px 32px", background:"#c8a96e", color:"#060608", border:"none", fontSize:"11px", letterSpacing:"2px", cursor:"pointer", fontWeight:"bold" }}>Upload Track</button>
               </div>
             ) : (
@@ -977,11 +977,11 @@ function ArtistDashboard() {
                   <div key={song.id} style={{ display:"flex", justifyContent:"space-between", alignItems:"center", padding:"20px 24px", background:"rgba(255,255,255,0.02)", border:"1px solid rgba(255,255,255,0.06)", borderRadius:"4px" }}>
                     <div style={{ flex:1 }}>
                       <p style={{ margin:0, fontFamily:"Georgia, serif", fontSize:"18px", fontWeight:"bold" }}>{song.title}</p>
-                      <p style={{ margin:0, color:"#7a7570", fontSize:"12px" }}>{song.genre} · {song.duration} · ${song.price}</p>
+                      <p style={{ margin:0, color:"#a8a29a", fontSize:"12px" }}>{song.genre} · {song.duration} · ${song.price}</p>
                     </div>
                     <div style={{ display:"flex", gap:"12px", alignItems:"center" }}>
                       <AudioPlayer song={song} currentPlaying={dashPlaying} setCurrentPlaying={setDashPlaying} />
-                      <button onClick={() => handleDeleteSong(song.id)} style={{ background:"transparent", color:"#9b2c2c", border:"1px solid #9b2c2c", padding:"6px 12px", fontSize:"11px", cursor:"pointer" }}>Delete</button>
+                      <button onClick={() => handleDeleteSong(song.id)} style={{ background:"transparent", color:"#e06060", border:"1px solid #9b2c2c", padding:"6px 12px", fontSize:"11px", cursor:"pointer" }}>Delete</button>
                     </div>
                   </div>
                 ))}
@@ -1063,7 +1063,7 @@ function ArtistDashboard() {
                 <div style={{ display:"flex", flexWrap:"wrap", gap:"8px", marginTop:"8px" }}>
                   {GENRE_OPTIONS.map(g => (
                     <button key={g} type="button" onClick={() => toggleProfileGenre(g)}
-                      style={{ padding:"8px 16px", background:profileGenres.includes(g)?"#c8a96e":"transparent", color:profileGenres.includes(g)?"#060608":"#7a7570", border:`1px solid ${profileGenres.includes(g)?"#c8a96e":"#333"}`, fontSize:"11px", cursor:"pointer", borderRadius:"2px" }}>
+                      style={{ padding:"8px 16px", background:profileGenres.includes(g)?"#c8a96e":"transparent", color:profileGenres.includes(g)?"#060608":"#a8a29a", border:`1px solid ${profileGenres.includes(g)?"#c8a96e":"#333"}`, fontSize:"11px", cursor:"pointer", borderRadius:"2px" }}>
                       {g}
                     </button>
                   ))}
@@ -1121,7 +1121,7 @@ function AdminPanel() {
     fetchArtists()
   }
 
-  if (authLoading) return <div style={{ background:"#060608", minHeight:"100vh", display:"flex", alignItems:"center", justifyContent:"center" }}><p style={{ color:"#7a7570" }}>Loading...</p></div>
+  if (authLoading) return <div style={{ background:"#060608", minHeight:"100vh", display:"flex", alignItems:"center", justifyContent:"center" }}><p style={{ color:"#a8a29a" }}>Loading...</p></div>
   if (!user) return <Navigate to="/artist/login" />
   if (!isAdmin) return <Navigate to="/" />
 
@@ -1136,14 +1136,14 @@ function AdminPanel() {
 
         <div style={{ display:"flex", gap:"8px", marginBottom:"40px" }}>
           {['pending','approved','rejected'].map(s => (
-            <button key={s} onClick={() => setFilter(s)} style={{ padding:"10px 24px", background:filter===s?"#c8a96e":"transparent", color:filter===s?"#060608":"#7a7570", border:`1px solid ${filter===s?"#c8a96e":"#333"}`, fontSize:"11px", letterSpacing:"2px", textTransform:"uppercase", cursor:"pointer" }}>
+            <button key={s} onClick={() => setFilter(s)} style={{ padding:"10px 24px", background:filter===s?"#c8a96e":"transparent", color:filter===s?"#060608":"#a8a29a", border:`1px solid ${filter===s?"#c8a96e":"#333"}`, fontSize:"11px", letterSpacing:"2px", textTransform:"uppercase", cursor:"pointer" }}>
               {s} ({counts[s]})
             </button>
           ))}
         </div>
 
-        {loading ? <p style={{ color:"#7a7570" }}>Loading...</p> : filtered.length === 0 ? (
-          <p style={{ color:"#7a7570", padding:"40px", textAlign:"center" }}>No {filter} artists.</p>
+        {loading ? <p style={{ color:"#a8a29a" }}>Loading...</p> : filtered.length === 0 ? (
+          <p style={{ color:"#a8a29a", padding:"40px", textAlign:"center" }}>No {filter} artists.</p>
         ) : (
           <div style={{ display:"flex", flexDirection:"column", gap:"16px" }}>
             {filtered.map(artist => (
@@ -1153,13 +1153,13 @@ function AdminPanel() {
                     {artist.photo_url && <img src={artist.photo_url} alt={artist.name} style={{ width:"60px", height:"60px", objectFit:"cover", borderRadius:"4px" }} />}
                     <div>
                       <h3 style={{ fontFamily:"Georgia, serif", fontSize:"22px", fontWeight:"700", margin:0 }}>{artist.name}</h3>
-                      <p style={{ color:"#7a7570", fontSize:"12px", margin:"4px 0 0" }}>{artist.location}{artist.established ? ` · Est. ${artist.established}` : ''}</p>
-                      <p style={{ color:"#7a7570", fontSize:"12px", margin:"2px 0 0" }}>Genres: {(artist.genres||[]).join(', ')}</p>
+                      <p style={{ color:"#a8a29a", fontSize:"12px", margin:"4px 0 0" }}>{artist.location}{artist.established ? ` · Est. ${artist.established}` : ''}</p>
+                      <p style={{ color:"#a8a29a", fontSize:"12px", margin:"2px 0 0" }}>Genres: {(artist.genres||[]).join(', ')}</p>
                     </div>
                   </div>
-                  <p style={{ color:"#7a7570", fontSize:"11px" }}>{new Date(artist.created_at).toLocaleDateString()}</p>
+                  <p style={{ color:"#a8a29a", fontSize:"11px" }}>{new Date(artist.created_at).toLocaleDateString()}</p>
                 </div>
-                {artist.bio1 && <p style={{ color:"#7a7570", fontSize:"13px", lineHeight:"1.7", marginBottom:"16px" }}>{artist.bio1}</p>}
+                {artist.bio1 && <p style={{ color:"#a8a29a", fontSize:"13px", lineHeight:"1.7", marginBottom:"16px" }}>{artist.bio1}</p>}
                 <div style={{ display:"flex", gap:"8px" }}>
                   {artist.status !== 'approved' && (
                     <button onClick={() => updateStatus(artist.id, 'approved')} style={{ padding:"8px 20px", background:"rgba(72,187,120,0.15)", color:"#48bb78", border:"1px solid #48bb78", fontSize:"11px", letterSpacing:"2px", cursor:"pointer" }}>✓ Approve</button>
@@ -1168,9 +1168,9 @@ function AdminPanel() {
                     <button onClick={() => updateStatus(artist.id, 'rejected')} style={{ padding:"8px 20px", background:"rgba(245,101,101,0.1)", color:"#fc8181", border:"1px solid #fc8181", fontSize:"11px", letterSpacing:"2px", cursor:"pointer" }}>✗ Reject</button>
                   )}
                   {artist.status !== 'pending' && (
-                    <button onClick={() => updateStatus(artist.id, 'pending')} style={{ padding:"8px 20px", background:"transparent", color:"#7a7570", border:"1px solid #333", fontSize:"11px", letterSpacing:"2px", cursor:"pointer" }}>Reset to Pending</button>
+                    <button onClick={() => updateStatus(artist.id, 'pending')} style={{ padding:"8px 20px", background:"transparent", color:"#a8a29a", border:"1px solid #333", fontSize:"11px", letterSpacing:"2px", cursor:"pointer" }}>Reset to Pending</button>
                   )}
-                  <button onClick={() => deleteSong(artist.id)} style={{ padding:"8px 20px", background:"transparent", color:"#9b2c2c", border:"1px solid #9b2c2c", fontSize:"11px", letterSpacing:"2px", cursor:"pointer" }}>Delete</button>
+                  <button onClick={() => deleteSong(artist.id)} style={{ padding:"8px 20px", background:"transparent", color:"#e06060", border:"1px solid #9b2c2c", fontSize:"11px", letterSpacing:"2px", cursor:"pointer" }}>Delete</button>
                 </div>
               </div>
             ))}
@@ -1185,7 +1185,7 @@ function AdminPanel() {
 // SHARED STYLES
 // ═══════════════════════════════════════════════════════
 
-const labelStyle = { display:"block", fontSize:"10px", letterSpacing:"3px", textTransform:"uppercase", color:"#7a7570", marginBottom:"6px" }
+const labelStyle = { display:"block", fontSize:"10px", letterSpacing:"3px", textTransform:"uppercase", color:"#a8a29a", marginBottom:"6px" }
 const inputStyle = { width:"100%", padding:"12px 16px", background:"rgba(255,255,255,0.04)", border:"1px solid #333", color:"#f0ece4", fontSize:"14px", outline:"none", borderRadius:"2px", boxSizing:"border-box" }
 
 // ═══════════════════════════════════════════════════════
@@ -1197,7 +1197,7 @@ function Success() {
     <div style={{ background:"#060608", minHeight:"100vh", color:"#f0ece4", display:"flex", flexDirection:"column", alignItems:"center", justifyContent:"center", textAlign:"center", padding:"48px" }}>
       <div style={{ fontSize:"64px", marginBottom:"24px" }}>🎵</div>
       <h1 style={{ fontFamily:"Georgia, serif", fontSize:"48px", fontWeight:"900", color:"#c8a96e", marginBottom:"16px" }}>Thank You!</h1>
-      <p style={{ fontSize:"18px", color:"#7a7570", maxWidth:"480px", lineHeight:"1.8", marginBottom:"48px" }}>Your payment was successful. Check your email for your receipt from Stripe.</p>
+      <p style={{ fontSize:"18px", color:"#a8a29a", maxWidth:"480px", lineHeight:"1.8", marginBottom:"48px" }}>Your payment was successful. Check your email for your receipt from Stripe.</p>
       <Link to="/store" style={{ padding:"14px 36px", background:"#c8a96e", color:"#060608", fontSize:"12px", letterSpacing:"3px", textTransform:"uppercase", textDecoration:"none", fontWeight:"bold" }}>Back to Store</Link>
     </div>
   )
@@ -1208,7 +1208,7 @@ function Cancel() {
     <div style={{ background:"#060608", minHeight:"100vh", color:"#f0ece4", display:"flex", flexDirection:"column", alignItems:"center", justifyContent:"center", textAlign:"center", padding:"48px" }}>
       <div style={{ fontSize:"64px", marginBottom:"24px" }}>😔</div>
       <h1 style={{ fontFamily:"Georgia, serif", fontSize:"48px", fontWeight:"900", marginBottom:"16px" }}>Payment Cancelled</h1>
-      <p style={{ fontSize:"18px", color:"#7a7570", maxWidth:"480px", lineHeight:"1.8", marginBottom:"48px" }}>No worries — your cart is still waiting for you.</p>
+      <p style={{ fontSize:"18px", color:"#a8a29a", maxWidth:"480px", lineHeight:"1.8", marginBottom:"48px" }}>No worries — your cart is still waiting for you.</p>
       <Link to="/store" style={{ padding:"14px 36px", background:"#c8a96e", color:"#060608", fontSize:"12px", letterSpacing:"3px", textTransform:"uppercase", textDecoration:"none", fontWeight:"bold" }}>Back to Store</Link>
     </div>
   )
@@ -1224,18 +1224,18 @@ function Footer() {
       <div style={{ display:"flex", justifyContent:"space-between", alignItems:"center", marginBottom:"32px" }}>
         <span style={{ fontFamily:"Georgia, serif", fontSize:"20px", letterSpacing:"4px", color:"#c8a96e", fontWeight:"bold" }}>VAINMUZE</span>
         <div style={{ display:"flex", gap:"24px", alignItems:"center" }}>
-          <a href="https://www.youtube.com/@VainMuze" target="_blank" rel="noopener noreferrer" style={{ fontSize:"11px", letterSpacing:"2px", textTransform:"uppercase", color:"#7a7570", textDecoration:"none" }}>YouTube</a>
-          <a href="https://www.tiktok.com/@vainmuze1" target="_blank" rel="noopener noreferrer" style={{ fontSize:"11px", letterSpacing:"2px", textTransform:"uppercase", color:"#7a7570", textDecoration:"none" }}>TikTok</a>
+          <a href="https://www.youtube.com/@VainMuze" target="_blank" rel="noopener noreferrer" style={{ fontSize:"11px", letterSpacing:"2px", textTransform:"uppercase", color:"#a8a29a", textDecoration:"none" }}>YouTube</a>
+          <a href="https://www.tiktok.com/@vainmuze1" target="_blank" rel="noopener noreferrer" style={{ fontSize:"11px", letterSpacing:"2px", textTransform:"uppercase", color:"#a8a29a", textDecoration:"none" }}>TikTok</a>
         </div>
       </div>
       <div style={{ display:"flex", justifyContent:"space-between", alignItems:"center", paddingTop:"24px", borderTop:"1px solid #1a1a1a" }}>
-        <span style={{ fontSize:"12px", color:"#7a7570" }}>2026 VainMuze — Portland, OR</span>
+        <span style={{ fontSize:"12px", color:"#a8a29a" }}>2026 VainMuze — Portland, OR</span>
         <div style={{ display:"flex", gap:"32px" }}>
-          <Link to="/" style={{ fontSize:"11px", letterSpacing:"2px", textTransform:"uppercase", color:"#7a7570", textDecoration:"none" }}>Home</Link>
-          <Link to="/store" style={{ fontSize:"11px", letterSpacing:"2px", textTransform:"uppercase", color:"#7a7570", textDecoration:"none" }}>Store</Link>
-          <Link to="/about" style={{ fontSize:"11px", letterSpacing:"2px", textTransform:"uppercase", color:"#7a7570", textDecoration:"none" }}>About</Link>
-          <Link to="/artists" style={{ fontSize:"11px", letterSpacing:"2px", textTransform:"uppercase", color:"#7a7570", textDecoration:"none" }}>Artists</Link>
-          <Link to="/artist/signup" style={{ fontSize:"11px", letterSpacing:"2px", textTransform:"uppercase", color:"#7a7570", textDecoration:"none" }}>Join</Link>
+          <Link to="/" style={{ fontSize:"11px", letterSpacing:"2px", textTransform:"uppercase", color:"#a8a29a", textDecoration:"none" }}>Home</Link>
+          <Link to="/store" style={{ fontSize:"11px", letterSpacing:"2px", textTransform:"uppercase", color:"#a8a29a", textDecoration:"none" }}>Store</Link>
+          <Link to="/about" style={{ fontSize:"11px", letterSpacing:"2px", textTransform:"uppercase", color:"#a8a29a", textDecoration:"none" }}>About</Link>
+          <Link to="/artists" style={{ fontSize:"11px", letterSpacing:"2px", textTransform:"uppercase", color:"#a8a29a", textDecoration:"none" }}>Artists</Link>
+          <Link to="/artist/signup" style={{ fontSize:"11px", letterSpacing:"2px", textTransform:"uppercase", color:"#a8a29a", textDecoration:"none" }}>Join</Link>
         </div>
       </div>
     </footer>
