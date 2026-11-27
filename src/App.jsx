@@ -2,8 +2,8 @@ import { useState, useRef, useEffect, createContext, useContext } from 'react'
 import { Routes, Route, Link, useParams, useNavigate, useLocation, Navigate } from 'react-router-dom'
 import { supabase } from './supabase'
 import { Analytics } from '@vercel/analytics/react'
-import Listen, { ShortLink } from './Listen'
-import { LINKS } from './links'
+import Listen, { ShortLink, SongPage } from './Listen'
+import { LINKS, SONGS } from './links'
 
 // ═══════════════════════════════════════════════════════
 // AUTH CONTEXT
@@ -443,7 +443,7 @@ function About() {
         <div style={{ display:"grid", gridTemplateColumns:"1fr 1fr", gap:"60px", alignItems:"start" }}>
           <div>
             <p style={{ fontSize:"16px", lineHeight:"1.9", color:"#7a7570", marginBottom:"24px" }}>A Portland songwriter and producer, rooted in the beautiful Pacific Northwest. For two decades I have been writing songs that do not apologize.</p>
-            <p style={{ fontSize:"16px", lineHeight:"1.9", color:"#7a7570", marginBottom:"24px" }}>Hip hop that bleeds truth. Blues that aches. Indie anthems for the ones who will not give up. Cinematic pop for moments that deserve a score.</p>
+            <p style={{ fontSize:"16px", lineHeight:"1.9", color:"#7a7570", marginBottom:"24px" }}>Dark pop that haunts. Blues that aches. Folk-blues for the long road home. Cinematic pop and instrumentals for moments that deserve a score.</p>
             <p style={{ fontSize:"16px", lineHeight:"1.9", color:"#7a7570" }}>VainMuze started as an artist name. Now it is becoming a platform where independent voices sell their music directly, without gatekeepers.</p>
           </div>
           <div style={{ position:"relative" }}>
@@ -629,7 +629,7 @@ function ArtistProfile({ addToCart, cart }) {
 // ARTIST SIGNUP
 // ═══════════════════════════════════════════════════════
 
-const GENRE_OPTIONS = ['Hip Hop', 'Blues', 'Indie', 'Pop', 'R&B', 'Jazz', 'Rock', 'Electronic', 'Folk', 'Country', 'Classical', 'Cinematic', 'Other']
+const GENRE_OPTIONS = ['Dark Pop', 'Cinematic Pop', 'Pop', 'Blues', 'Blues Folk', 'Folk', 'Instrumental', 'Indie', 'Rock', 'R&B', 'Hip Hop', 'Electronic', 'Jazz', 'Country', 'Classical', 'Other']
 
 function ArtistSignup() {
   const navigate = useNavigate()
@@ -1281,10 +1281,13 @@ export default function App() {
   return (
     <AuthProvider>
       <Routes>
-        {/* Link-in-bio page + short links: full screen, no site nav/footer */}
+        {/* Link-in-bio page, short links and song pages: full screen, no site nav/footer */}
         <Route path="/listen" element={<Listen />} />
         {Object.keys(LINKS).map(name => (
           <Route key={name} path={`/${name}`} element={<ShortLink name={name} />} />
+        ))}
+        {Object.keys(SONGS).map(slug => (
+          <Route key={slug} path={`/${slug}`} element={<SongPage slug={slug} />} />
         ))}
         <Route path="*" element={<AppShell cart={cart} addToCart={addToCart} removeFromCart={removeFromCart} />} />
       </Routes>

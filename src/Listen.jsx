@@ -1,6 +1,7 @@
-import { useEffect } from 'react'
+import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { LINKS, LATEST } from './links'
+import { LINKS, SONGS, LATEST } from './links'
+import { supabase } from './supabase'
 
 const gold = '#c8a96e'
 const muted = '#7a7570'
@@ -41,6 +42,64 @@ export function ShortLink({ name }) {
       <p style={{ fontFamily: 'Georgia, serif', fontSize: '28px', letterSpacing: '6px', color: gold, fontWeight: 'bold', margin: '0 0 16px' }}>VAINMUZE</p>
       <p style={{ fontSize: '13px', letterSpacing: '3px', textTransform: 'uppercase', color: muted, margin: '0 0 32px' }}>Opening {pretty}…</p>
       <a href={url} style={{ fontSize: '11px', letterSpacing: '2px', textTransform: 'uppercase', color: muted }}>Tap here if nothing happens</a>
+    </div>
+  )
+}
+
+// ── /<song>  (song landing page) ──────────────────────────
+// Cover, a Spotify player, and buttons. Every visit is counted by Vercel Analytics.
+const norm = (t) => (t || '').toLowerCase().replace(/[^a-z0-9 ]/g, '').trim()
+
+export function SongPage({ slug }) {
+  const s = SONGS[slug]
+  const [store, setStore] = useState(null)   // the matching store song, if any
+
+  useEffect(() => {
+    const before = document.title
+    document.title = `${s.title} — VainMuze`
+    return () => { document.title = before }
+  }, [s.title])
+
+  useEffect(() => {
+    supabase.from('songs').select('title, price').then(({ data }) => {
+      const t = norm(s.title)
+      setStore((data || []).find(r => { const x = norm(r.title); return x && (x === t || t.includes(x)) }) || null)
+    })
+  }, [s.title])
+
+  const m = s.spotify.match(/open\.spotify\.com\/(album|track)\/([A-Za-z0-9]+)/)
+  const embed = m && `https://open.spotify.com/embed/${m[1]}/${m[2]}?theme=0`
+
+  return (
+    <div style={page}>
+      <div style={{ width: '100%', maxWidth: '420px' }}>
+        <Link to="/listen" style={{ ...label, textDecoration: 'none', display: 'inline-block', margin: '0 0 20px', letterSpacing: '6px' }}>VainMuze</Link>
+
+        {s.cover && (
+          <img src={s.cover} alt={s.title}
+            style={{ width: 'min(100%, 34svh, 340px)', aspectRatio: '1 / 1', objectFit: 'cover', display: 'block', boxShadow: '0 30px 80px rgba(0,0,0,0.7)', border: '1px solid rgba(200,169,110,0.2)', margin: '0 auto 22px' }} />
+        )}
+
+        <h1 style={{ fontFamily: 'Georgia, serif', fontSize: '30px', lineHeight: 1.15, fontWeight: 'bold', margin: '0 0 6px' }}>{s.title}</h1>
+        <p style={{ ...label, color: muted, margin: s.tagline ? '0 0 12px' : '0 0 20px' }}>VainMuze</p>
+        {s.tagline && <p style={{ fontFamily: 'Georgia, serif', fontStyle: 'italic', fontSize: '16px', color: muted, margin: '0 0 28px' }}>{s.tagline}</p>}
+
+        {embed && (
+          <iframe title={`${s.title} on Spotify`} src={embed} width="100%" height="152" frameBorder="0" loading="lazy"
+            allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+            style={{ display: 'block', borderRadius: '12px', margin: '0 0 14px' }} />
+        )}
+
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
+          <a href={s.spotify} style={button(true)}>Listen on Spotify</a>
+          {s.youtube && <a href={s.youtube} style={button(false)}>Watch the Video</a>}
+          {s.apple && <a href={s.apple} style={button(false)}>Apple Music</a>}
+          {store && <Link to="/store" style={button(false)}>Buy the Song — ${Number(store.price).toFixed(2)}</Link>}
+          {!s.youtube && <a href={LINKS.youtube} style={button(false)}>YouTube</a>}
+        </div>
+
+        <Link to="/listen" style={{ display: 'inline-block', marginTop: '40px', fontSize: '11px', letterSpacing: '2px', textTransform: 'uppercase', color: muted, textDecoration: 'none' }}>More from VainMuze →</Link>
+      </div>
     </div>
   )
 }
