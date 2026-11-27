@@ -254,7 +254,7 @@ function Home({ addToCart, cart }) {
         <div style={{ position:"absolute", inset:0, background:"radial-gradient(ellipse at 60% 40%, rgba(200,169,110,0.08) 0%, transparent 60%)" }}></div>
         <img src="/VainMuze_avatar.png" alt="VainMuze" style={{ position:"absolute", right:0, top:0, width:"55%", height:"100%", objectFit:"cover", objectPosition:"center top", opacity:0.9 }} />
         <div style={{ position:"relative", zIndex:2, padding:"0 48px 80px", maxWidth:"620px" }}>
-          <p style={{ fontSize:"11px", letterSpacing:"5px", textTransform:"uppercase", color:"#c8a96e", marginBottom:"20px" }}>Portland, PNW — Est. 2004</p>
+          <p style={{ fontSize:"11px", letterSpacing:"5px", textTransform:"uppercase", color:"#c8a96e", marginBottom:"20px" }}>Portland, PNW</p>
           <h1 style={{ fontFamily:"Georgia, serif", fontSize:"80px", fontWeight:"900", lineHeight:"0.95", marginBottom:"24px" }}>
             Raw.<br/><em style={{ color:"#c8a96e" }}>Unhinged.</em><br/>Real.
           </h1>
