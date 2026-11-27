@@ -256,3 +256,13 @@ export const LATEST = {
   link: '/walk-into-the-storm',
   cover: 'https://i.scdn.co/image/ab67616d00001e02617e250fb2a0a53a575a06e1',
 }
+
+// Finds the song page for a store title (e.g. store "America" → "America this, America That.")
+const norm = (t) => (t || '').toLowerCase().replace(/[^a-z0-9 ]/g, '').replace(/\s+/g, ' ').trim()
+export function songPageFor(title) {
+  const x = norm(title)
+  if (!x) return null
+  const hit = Object.entries(SONGS).find(([, s]) => norm(s.title) === x)
+    || Object.entries(SONGS).find(([, s]) => ` ${norm(s.title)} `.includes(` ${x} `))   // whole words only
+  return hit ? { slug: hit[0], ...hit[1] } : null
+}

@@ -3,7 +3,7 @@ import { Routes, Route, Link, useParams, useNavigate, useLocation, Navigate } fr
 import { supabase } from './supabase'
 import { Analytics } from '@vercel/analytics/react'
 import Listen, { ShortLink, SongPage } from './Listen'
-import { LINKS, SONGS } from './links'
+import { LINKS, SONGS, songPageFor } from './links'
 
 // ═══════════════════════════════════════════════════════
 // AUTH CONTEXT
@@ -301,7 +301,7 @@ function Home({ addToCart, cart }) {
               <div key={song.id} style={{ background:"rgba(255,255,255,0.02)", border:"1px solid rgba(255,255,255,0.06)", padding:"32px", borderRadius:"4px" }}
                 onMouseEnter={e => e.currentTarget.style.borderColor="rgba(200,169,110,0.3)"}
                 onMouseLeave={e => e.currentTarget.style.borderColor="rgba(255,255,255,0.06)"}>
-                <div style={{ fontFamily:"Georgia, serif", fontSize:"56px", color:"rgba(200,169,110,0.1)", lineHeight:"1", marginBottom:"16px" }}>0{i+1}</div>
+                <SongCover title={song.title} />
                 <div style={{ fontSize:"10px", letterSpacing:"4px", textTransform:"uppercase", color:"#b8975a", marginBottom:"8px" }}>{song.genre}</div>
                 <h3 style={{ fontFamily:"Georgia, serif", fontSize:"20px", fontWeight:"700", marginBottom:"4px" }}>{song.title}</h3>
                 {song.artist && <Link to={`/artists/${song.artist.slug}`} style={{ fontSize:"11px", color:"#a8a29a", textDecoration:"none" }}>{song.artist.name}</Link>}
@@ -379,6 +379,7 @@ function Store({ addToCart, cart, removeFromCart }) {
           <div style={{ display:"grid", gridTemplateColumns:"repeat(auto-fill, minmax(280px, 1fr))", gap:"16px" }}>
             {songs.map(song => (
               <div key={song.id} style={{ background:"rgba(255,255,255,0.02)", border:"1px solid rgba(255,255,255,0.06)", padding:"32px", borderRadius:"4px" }}>
+                <SongCover title={song.title} />
                 <div style={{ fontSize:"10px", letterSpacing:"4px", textTransform:"uppercase", color:"#b8975a", marginBottom:"6px" }}>{song.genre}</div>
                 <h3 style={{ fontFamily:"Georgia, serif", fontSize:"20px", fontWeight:"700", marginBottom:"4px" }}>{song.title}</h3>
                 {song.artist && <Link to={`/artists/${song.artist.slug}`} style={{ fontSize:"11px", color:"#a8a29a", textDecoration:"none" }}>{song.artist.name}</Link>}
@@ -433,6 +434,22 @@ function Store({ addToCart, cart, removeFromCart }) {
 // ═══════════════════════════════════════════════════════
 // ABOUT
 // ═══════════════════════════════════════════════════════
+
+// Cover art on song cards, taken from the song pages (links.js). Clicking it opens the song page.
+function SongCover({ title }) {
+  const p = songPageFor(title)
+  if (!p || !p.cover) return (   // not on Spotify yet: a plain title card in the same style
+    <div style={{ width:"100%", aspectRatio:"1 / 1", marginBottom:"20px", borderRadius:"2px", display:"flex", flexDirection:"column", alignItems:"center", justifyContent:"center", gap:"14px", padding:"24px", boxSizing:"border-box", textAlign:"center", background:"radial-gradient(ellipse at 50% 30%, rgba(200,169,110,0.14), transparent 70%), #0d0d10", border:"1px solid rgba(200,169,110,0.15)" }}>
+      <span style={{ fontSize:"9px", letterSpacing:"5px", textTransform:"uppercase", color:"#b8975a" }}>VainMuze</span>
+      <span style={{ fontFamily:"Georgia, serif", fontStyle:"italic", fontSize:"26px", lineHeight:1.2, color:"#f0ece4" }}>{title}</span>
+    </div>
+  )
+  return (
+    <Link to={`/${p.slug}`} style={{ display:"block", marginBottom:"20px" }}>
+      <img src={p.cover} alt={title} loading="lazy" style={{ width:"100%", aspectRatio:"1 / 1", objectFit:"cover", display:"block", borderRadius:"2px" }} />
+    </Link>
+  )
+}
 
 function About() {
   return (
@@ -602,7 +619,7 @@ function ArtistProfile({ addToCart, cart }) {
               <div key={song.id} style={{ background:"rgba(255,255,255,0.02)", border:"1px solid rgba(255,255,255,0.06)", padding:"32px", borderRadius:"4px" }}
                 onMouseEnter={e => e.currentTarget.style.borderColor="rgba(200,169,110,0.3)"}
                 onMouseLeave={e => e.currentTarget.style.borderColor="rgba(255,255,255,0.06)"}>
-                <div style={{ fontFamily:"Georgia, serif", fontSize:"48px", color:"rgba(200,169,110,0.1)", lineHeight:"1", marginBottom:"12px" }}>{String(i+1).padStart(2,'0')}</div>
+                <SongCover title={song.title} />
                 <div style={{ fontSize:"10px", letterSpacing:"4px", textTransform:"uppercase", color:"#b8975a", marginBottom:"6px" }}>{song.genre}</div>
                 <h3 style={{ fontFamily:"Georgia, serif", fontSize:"20px", fontWeight:"700", marginBottom:"6px" }}>{song.title}</h3>
                 <p style={{ fontSize:"12px", color:"#a8a29a", marginBottom:"16px" }}>{song.duration}</p>

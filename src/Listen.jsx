@@ -48,7 +48,7 @@ export function ShortLink({ name }) {
 
 // ── /<song>  (song landing page) ──────────────────────────
 // Cover, a Spotify player, and buttons. Every visit is counted by Vercel Analytics.
-const norm = (t) => (t || '').toLowerCase().replace(/[^a-z0-9 ]/g, '').trim()
+const norm = (t) => (t || '').toLowerCase().replace(/[^a-z0-9 ]/g, '').replace(/\s+/g, ' ').trim()
 
 export function SongPage({ slug }) {
   const s = SONGS[slug]
@@ -63,7 +63,7 @@ export function SongPage({ slug }) {
   useEffect(() => {
     supabase.from('songs').select('title, price').then(({ data }) => {
       const t = norm(s.title)
-      setStore((data || []).find(r => { const x = norm(r.title); return x && (x === t || t.includes(x)) }) || null)
+      setStore((data || []).find(r => { const x = norm(r.title); return x && (x === t || ` ${t} `.includes(` ${x} `)) }) || null)
     })
   }, [s.title])
 
