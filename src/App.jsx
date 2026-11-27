@@ -256,9 +256,9 @@ function Home({ addToCart, cart }) {
         <div style={{ position:"relative", zIndex:2, padding:"0 48px 80px", maxWidth:"620px" }}>
           <p style={{ fontSize:"11px", letterSpacing:"5px", textTransform:"uppercase", color:"#c8a96e", marginBottom:"20px" }}>Portland, PNW</p>
           <h1 style={{ fontFamily:"Georgia, serif", fontSize:"80px", fontWeight:"900", lineHeight:"0.95", marginBottom:"24px" }}>
-            Raw.<br/><em style={{ color:"#c8a96e" }}>Unhinged.</em><br/>Real.
+            Home-made<br/><em style={{ color:"#c8a96e" }}>songs</em>
           </h1>
-          <p style={{ fontSize:"15px", lineHeight:"1.7", color:"#a8a29a", maxWidth:"460px", marginBottom:"48px" }}>VainMuze is a home for independent artists and the people who love real music. No gatekeepers. No algorithms deciding what you hear. Just music, community, and creative freedom.</p>
+          <p style={{ fontSize:"15px", lineHeight:"1.7", color:"#a8a29a", maxWidth:"460px", marginBottom:"48px" }}>Written and produced in a Portland basement. Dark pop, blues and folk-blues. Listen for free, or buy a song straight from me.</p>
           <div style={{ display:"flex", gap:"20px", flexWrap:"wrap" }}>
             <Link to="/store" style={{ padding:"14px 36px", background:"#c8a96e", color:"#060608", fontSize:"12px", letterSpacing:"3px", textTransform:"uppercase", textDecoration:"none", fontWeight:"bold" }}>Discover Music</Link>
             <Link to="/artist/signup" style={{ padding:"14px 36px", background:"transparent", border:"1px solid #c8a96e", color:"#c8a96e", fontSize:"12px", letterSpacing:"3px", textTransform:"uppercase", textDecoration:"none" }}>Share Your Music</Link>
