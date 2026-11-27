@@ -456,12 +456,12 @@ function About() {
     <div style={{ background:"#060608", minHeight:"100vh", color:"#f0ece4", paddingTop:"100px" }}>
       <div style={{ maxWidth:"900px", margin:"0 auto", padding:"60px 48px" }}>
         <p style={{ fontSize:"10px", letterSpacing:"5px", textTransform:"uppercase", color:"#c8a96e", marginBottom:"12px" }}>The Artist</p>
-        <h1 style={{ fontFamily:"Georgia, serif", fontSize:"64px", fontWeight:"900", lineHeight:"1.1", marginBottom:"48px" }}>Dark, honest,<br/><em style={{ color:"#c8a96e" }}>unfiltered sound</em></h1>
+        <h1 style={{ fontFamily:"Georgia, serif", fontSize:"64px", fontWeight:"900", lineHeight:"1.1", marginBottom:"48px" }}>Made at home,<br/><em style={{ color:"#c8a96e" }}>one song at a time</em></h1>
         <div style={{ display:"grid", gridTemplateColumns:"1fr 1fr", gap:"60px", alignItems:"start" }}>
           <div>
-            <p style={{ fontSize:"16px", lineHeight:"1.9", color:"#a8a29a", marginBottom:"24px" }}>A Portland songwriter and producer, rooted in the beautiful Pacific Northwest, writing songs that do not apologize.</p>
-            <p style={{ fontSize:"16px", lineHeight:"1.9", color:"#a8a29a", marginBottom:"24px" }}>Dark pop that haunts. Blues that aches. Folk-blues for the long road home. Cinematic pop and instrumentals for moments that deserve a score.</p>
-            <p style={{ fontSize:"16px", lineHeight:"1.9", color:"#a8a29a" }}>VainMuze started as an artist name. Now it is becoming a platform where independent voices sell their music directly, without gatekeepers.</p>
+            <p style={{ fontSize:"16px", lineHeight:"1.9", color:"#a8a29a", marginBottom:"24px" }}>I'm a songwriter in Portland, Oregon. I've been writing songs and chasing melodies for 26 years.</p>
+            <p style={{ fontSize:"16px", lineHeight:"1.9", color:"#a8a29a", marginBottom:"24px" }}>Everything here is home-made: written, arranged and produced in Pro Tools in my basement. Mostly dark pop, blues and folk-blues, some cinematic pop, and the odd instrumental.</p>
+            <p style={{ fontSize:"16px", lineHeight:"1.9", color:"#a8a29a" }}>VainMuze is my artist name. This site is where you can hear the songs, and buy them straight from me.</p>
           </div>
           <div style={{ position:"relative" }}>
             <div style={{ position:"absolute", inset:"-16px", border:"1px solid rgba(200,169,110,0.2)", transform:"rotate(2deg)" }}></div>
