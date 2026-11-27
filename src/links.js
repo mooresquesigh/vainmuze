@@ -68,11 +68,6 @@ export const SONGS = {
     spotify: 'https://open.spotify.com/album/2P9E1hV7gDDKR4CTnRBelm',
     cover: 'https://i.scdn.co/image/ab67616d0000b2735c485654ec1525a301a1f0ed',
   },
-  morocco: {
-    title: 'Morocco',
-    spotify: 'https://open.spotify.com/album/2aFZKnTeRGHfpmyNFjKFGl',
-    cover: 'https://i.scdn.co/image/ab67616d0000b27306e6df853bf224efb9fdb41c',
-  },
   hurricane: {
     title: 'Hurricane',
     spotify: 'https://open.spotify.com/album/2eeiw2ucSO6xG3P25H0ClW',
