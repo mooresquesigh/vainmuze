@@ -4,9 +4,9 @@
 // vercel.json); it just reads one row so Supabase sees the project in use.
 
 export default async function handler(req, res) {
-  const url = process.env.VITE_SUPABASE_URL
-  const key = process.env.VITE_SUPABASE_ANON_KEY
-  if (!url || !key) return res.status(500).json({ ok: false, error: 'Supabase env vars missing' })
+  // Same public address + publishable key as src/supabase.js
+  const url = 'https://mzbnqhzfnczqezmdosiq.supabase.co'
+  const key = 'sb_publishable_3H6n2ZdfiSORIj3QTqiKxw_ve1MtYys'
 
   try {
     const r = await fetch(`${url}/rest/v1/artists?select=id&limit=1`, {
