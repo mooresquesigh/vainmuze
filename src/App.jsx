@@ -261,6 +261,7 @@ function Home({ addToCart, cart }) {
           <p style={{ fontSize:"15px", lineHeight:"1.7", color:"#a8a29a", maxWidth:"460px", marginBottom:"48px" }}>{SALES_OPEN ? 'Based in Portland, Oregon. Listen for free, or support with a small purchase.' : 'Based in Portland, Oregon. Listen for free.'}</p>
           <div style={{ display:"flex", gap:"20px", flexWrap:"wrap" }}>
             <Link to="/store" style={{ padding:"14px 36px", background:"#c8a96e", color:"#060608", fontSize:"12px", letterSpacing:"3px", textTransform:"uppercase", textDecoration:"none", fontWeight:"bold" }}>Discover Music</Link>
+            <a href={LINKS.spotify} target="_blank" rel="noopener noreferrer" style={{ padding:"14px 36px", background:"transparent", border:"1px solid #c8a96e", color:"#c8a96e", fontSize:"12px", letterSpacing:"3px", textTransform:"uppercase", textDecoration:"none" }}>Listen on Spotify</a>
             <Link to="/artist/signup" style={{ padding:"14px 36px", background:"transparent", border:"1px solid #c8a96e", color:"#c8a96e", fontSize:"12px", letterSpacing:"3px", textTransform:"uppercase", textDecoration:"none" }}>Share Your Music</Link>
           </div>
         </div>
@@ -1241,6 +1242,7 @@ function Footer() {
       <div style={{ display:"flex", justifyContent:"space-between", alignItems:"center", marginBottom:"32px" }}>
         <span style={{ fontFamily:"Georgia, serif", fontSize:"20px", letterSpacing:"4px", color:"#c8a96e", fontWeight:"bold" }}>VAINMUZE</span>
         <div style={{ display:"flex", gap:"24px", alignItems:"center" }}>
+          <a href={LINKS.spotify} target="_blank" rel="noopener noreferrer" style={{ fontSize:"11px", letterSpacing:"2px", textTransform:"uppercase", color:"#a8a29a", textDecoration:"none" }}>Spotify</a>
           <a href="https://www.youtube.com/@VainMuze" target="_blank" rel="noopener noreferrer" style={{ fontSize:"11px", letterSpacing:"2px", textTransform:"uppercase", color:"#a8a29a", textDecoration:"none" }}>YouTube</a>
           <a href="https://www.tiktok.com/@vainmuze1" target="_blank" rel="noopener noreferrer" style={{ fontSize:"11px", letterSpacing:"2px", textTransform:"uppercase", color:"#a8a29a", textDecoration:"none" }}>TikTok</a>
         </div>
