@@ -1,3 +1,6 @@
+// Turn to true only when Stripe is in live mode AND buyers get their download.
+export const SALES_OPEN = false
+
 // ═══════════════════════════════════════════════════════
 // SHORT LINKS  —  vainmuze.vercel.app/<name>
 // ═══════════════════════════════════════════════════════

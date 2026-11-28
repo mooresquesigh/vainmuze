@@ -7,6 +7,11 @@ export default async function handler(req, res) {
     return res.status(405).json({ error: 'Method not allowed' })
   }
 
+  // Sales stay closed until song delivery is built and Stripe is live.
+  if (process.env.SALES_OPEN !== 'true') {
+    return res.status(403).json({ error: 'Purchases are not open yet.' })
+  }
+
   try {
     const { items } = req.body
 

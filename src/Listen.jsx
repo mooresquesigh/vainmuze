@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { LINKS, SONGS, LATEST } from './links'
+import { LINKS, SONGS, LATEST, SALES_OPEN } from './links'
 import { supabase } from './supabase'
 
 const gold = '#c8a96e'
@@ -94,7 +94,7 @@ export function SongPage({ slug }) {
           <a href={s.spotify} style={button(true)}>Listen on Spotify</a>
           {s.youtube && <a href={s.youtube} style={button(false)}>Watch the Video</a>}
           {s.apple && <a href={s.apple} style={button(false)}>Apple Music</a>}
-          {store && <Link to="/store" style={button(false)}>Buy the Song — ${Number(store.price).toFixed(2)}</Link>}
+          {SALES_OPEN && store && <Link to="/store" style={button(false)}>Buy the Song — ${Number(store.price).toFixed(2)}</Link>}
           {!s.youtube && <a href={LINKS.youtube} style={button(false)}>YouTube</a>}
         </div>
 
@@ -137,7 +137,7 @@ export default function Listen() {
           <Link to="/spotify" style={button(true)}>Listen on Spotify</Link>
           <Link to="/youtube" style={button(false)}>YouTube</Link>
           <Link to="/tiktok" style={button(false)}>TikTok</Link>
-          <Link to="/store" style={button(false)}>Buy Music — Store</Link>
+          {SALES_OPEN && <Link to="/store" style={button(false)}>Buy Music — Store</Link>}
         </div>
 
         <Link to="/" style={{ display: 'inline-block', marginTop: '40px', fontSize: '11px', letterSpacing: '2px', textTransform: 'uppercase', color: muted, textDecoration: 'none' }}>vainmuze.vercel.app</Link>

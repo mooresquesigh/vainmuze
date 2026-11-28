@@ -3,7 +3,7 @@ import { Routes, Route, Link, useParams, useNavigate, useLocation, Navigate } fr
 import { supabase } from './supabase'
 import { Analytics } from '@vercel/analytics/react'
 import Listen, { ShortLink, SongPage } from './Listen'
-import { LINKS, SONGS, songPageFor } from './links'
+import { LINKS, SONGS, songPageFor, SALES_OPEN } from './links'
 
 // ═══════════════════════════════════════════════════════
 // AUTH CONTEXT
@@ -227,7 +227,7 @@ function Nav({ cart }) {
       </div>
       <div style={{ display:"flex", gap:"16px", alignItems:"center" }}>
         {!user && <Link to="/artist/login" style={navLink}>The Backstage</Link>}
-        <Link to="/store" style={{ padding:"8px 20px", background:"#c8a96e", color:"#060608", fontSize:"11px", letterSpacing:"2px", textTransform:"uppercase", textDecoration:"none", fontWeight:"bold" }}>Cart ({cart.length})</Link>
+        {SALES_OPEN && <Link to="/store" style={{ padding:"8px 20px", background:"#c8a96e", color:"#060608", fontSize:"11px", letterSpacing:"2px", textTransform:"uppercase", textDecoration:"none", fontWeight:"bold" }}>Cart ({cart.length})</Link>}
       </div>
     </nav>
   )
@@ -309,13 +309,13 @@ function Home({ addToCart, cart }) {
                 <div style={{ marginBottom:"16px" }}>
                   <AudioPlayer song={song} currentPlaying={homePlaying} setCurrentPlaying={setHomePlaying} />
                 </div>
-                <div style={{ display:"flex", justifyContent:"space-between", alignItems:"center" }}>
+                {SALES_OPEN && <div style={{ display:"flex", justifyContent:"space-between", alignItems:"center" }}>
                   <span style={{ fontFamily:"Georgia, serif", fontSize:"24px", color:"#c8a96e" }}>${song.price}</span>
                   <button onClick={() => addToCart(song)} disabled={!!cart.find(s => s.id === song.id)}
                     style={{ padding:"8px 16px", background:"transparent", border:"1px solid rgba(200,169,110,0.4)", color:"#c8a96e", fontSize:"11px", letterSpacing:"2px", cursor:"pointer" }}>
                     {cart.find(s => s.id === song.id) ? "Added ✓" : "+ Cart"}
                   </button>
-                </div>
+                </div>}
               </div>
             ))}
           </div>
@@ -364,9 +364,9 @@ function Store({ addToCart, cart, removeFromCart }) {
       <div style={{ maxWidth:"1100px", margin:"0 auto", padding:"40px 48px" }}>
         <p style={{ fontSize:"10px", letterSpacing:"5px", textTransform:"uppercase", color:"#c8a96e", marginBottom:"12px" }}>The Music</p>
         <div style={{ display:"flex", justifyContent:"space-between", alignItems:"flex-end", marginBottom:"48px" }}>
-          <h1 style={{ fontFamily:"Georgia, serif", fontSize:"48px", fontWeight:"900" }}>All Tracks</h1>
+          <div><h1 style={{ fontFamily:"Georgia, serif", fontSize:"48px", fontWeight:"900" }}>All Tracks</h1>{!SALES_OPEN && <p style={{ color:"#a8a29a", fontSize:"14px", margin:"10px 0 0" }}>Song downloads open soon. Listen free for now.</p>}</div>
           <div style={{ display:"flex", gap:"12px" }}>
-            {["store","cart"].map(v => (
+            {(SALES_OPEN ? ["store","cart"] : []).map(v => (
               <button key={v} onClick={() => setView(v)} style={{ padding:"8px 20px", background:view===v?"#c8a96e":"transparent", color:view===v?"#060608":"#a8a29a", border:"1px solid", borderColor:view===v?"#c8a96e":"#333", fontSize:"11px", letterSpacing:"2px", textTransform:"uppercase", cursor:"pointer" }}>
                 {v==="cart" ? `Cart (${cart.length})` : "Store"}
               </button>
@@ -387,13 +387,13 @@ function Store({ addToCart, cart, removeFromCart }) {
                 <div style={{ marginBottom:"16px" }}>
                   <AudioPlayer song={song} currentPlaying={currentPlaying} setCurrentPlaying={setCurrentPlaying} />
                 </div>
-                <div style={{ display:"flex", justifyContent:"space-between", alignItems:"center" }}>
+                {SALES_OPEN && <div style={{ display:"flex", justifyContent:"space-between", alignItems:"center" }}>
                   <span style={{ fontFamily:"Georgia, serif", fontSize:"24px", color:"#c8a96e" }}>${song.price}</span>
                   <button onClick={() => addToCart(song)} disabled={!!cart.find(s => s.id === song.id)}
                     style={{ padding:"10px 20px", background:cart.find(s => s.id === song.id)?"#333":"#c8a96e", color:cart.find(s => s.id === song.id)?"#a8a29a":"#060608", border:"none", fontSize:"11px", cursor:"pointer", fontWeight:"bold" }}>
                     {cart.find(s => s.id === song.id) ? "Added" : "+ Add"}
                   </button>
-                </div>
+                </div>}
               </div>
             ))}
           </div>
@@ -626,13 +626,13 @@ function ArtistProfile({ addToCart, cart }) {
                 <div style={{ marginBottom:"16px" }}>
                   <AudioPlayer song={song} currentPlaying={profilePlaying} setCurrentPlaying={setProfilePlaying} />
                 </div>
-                <div style={{ display:"flex", justifyContent:"space-between", alignItems:"center" }}>
+                {SALES_OPEN && <div style={{ display:"flex", justifyContent:"space-between", alignItems:"center" }}>
                   <span style={{ fontFamily:"Georgia, serif", fontSize:"24px", color:"#c8a96e" }}>${song.price}</span>
                   <button onClick={() => addToCart(song)} disabled={!!cart.find(s => s.id === song.id)}
                     style={{ padding:"10px 20px", background:cart.find(s => s.id === song.id)?"#333":"#c8a96e", color:cart.find(s => s.id === song.id)?"#a8a29a":"#060608", border:"none", fontSize:"11px", cursor:"pointer", fontWeight:"bold" }}>
                     {cart.find(s => s.id === song.id) ? "Added" : "+ Add"}
                   </button>
-                </div>
+                </div>}
               </div>
             ))}
           </div>
