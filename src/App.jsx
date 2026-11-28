@@ -254,11 +254,11 @@ function Home({ addToCart, cart }) {
         <div style={{ position:"absolute", inset:0, background:"radial-gradient(ellipse at 60% 40%, rgba(200,169,110,0.08) 0%, transparent 60%)" }}></div>
         <img src="/VainMuze_avatar.png" alt="VainMuze" style={{ position:"absolute", right:0, top:0, width:"55%", height:"100%", objectFit:"cover", objectPosition:"center top", opacity:0.9 }} />
         <div style={{ position:"relative", zIndex:2, padding:"0 48px 80px", maxWidth:"620px" }}>
-          <p style={{ fontSize:"11px", letterSpacing:"5px", textTransform:"uppercase", color:"#c8a96e", marginBottom:"20px" }}>Portland, PNW</p>
           <h1 style={{ fontFamily:"Georgia, serif", fontSize:"80px", fontWeight:"900", lineHeight:"0.95", marginBottom:"24px" }}>
-            Home-made<br/><em style={{ color:"#c8a96e" }}>songs</em>
+            Basement<br/><em style={{ color:"#c8a96e" }}>Music</em>
           </h1>
-          <p style={{ fontSize:"15px", lineHeight:"1.7", color:"#a8a29a", maxWidth:"460px", marginBottom:"48px" }}>Written and produced in a Portland basement. Dark pop, blues and folk-blues. Listen for free, or buy a song straight from me.</p>
+          <p style={{ fontSize:"11px", letterSpacing:"4px", textTransform:"uppercase", color:"#c8a96e", marginBottom:"20px" }}>Written by VainMuze (Ali Saad)</p>
+          <p style={{ fontSize:"15px", lineHeight:"1.7", color:"#a8a29a", maxWidth:"460px", marginBottom:"48px" }}>Based in Portland, Oregon. Listen for free, or support with a small purchase.</p>
           <div style={{ display:"flex", gap:"20px", flexWrap:"wrap" }}>
             <Link to="/store" style={{ padding:"14px 36px", background:"#c8a96e", color:"#060608", fontSize:"12px", letterSpacing:"3px", textTransform:"uppercase", textDecoration:"none", fontWeight:"bold" }}>Discover Music</Link>
             <Link to="/artist/signup" style={{ padding:"14px 36px", background:"transparent", border:"1px solid #c8a96e", color:"#c8a96e", fontSize:"12px", letterSpacing:"3px", textTransform:"uppercase", textDecoration:"none" }}>Share Your Music</Link>
