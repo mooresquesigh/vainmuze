@@ -515,7 +515,7 @@ function Artists() {
                       ))}
                     </div>
                     <h3 style={{ fontFamily:"Georgia, serif", fontSize:"24px", fontWeight:"700", color:"#f0ece4", marginBottom:"4px" }}>{artist.name}</h3>
-                    <p style={{ fontSize:"12px", color:"#a8a29a", marginBottom:"12px" }}>{artist.location}{artist.established ? ` — Est. ${artist.established}` : ''}</p>
+                    <p style={{ fontSize:"12px", color:"#a8a29a", marginBottom:"12px" }}>{artist.location}</p>
                     <p style={{ fontSize:"13px", color:"#c8a96e", letterSpacing:"2px", textTransform:"uppercase" }}>
                       {artist.songs?.[0]?.count || 0} Tracks →
                     </p>
@@ -595,7 +595,7 @@ function ArtistProfile({ addToCart, cart }) {
             ))}
           </div>
           <h1 style={{ fontFamily:"Georgia, serif", fontSize:"72px", fontWeight:"900", lineHeight:"0.95", marginBottom:"16px" }}>{artist.name}</h1>
-          <p style={{ fontSize:"11px", letterSpacing:"4px", textTransform:"uppercase", color:"#c8a96e" }}>{artist.location}{artist.established ? ` — Est. ${artist.established}` : ''}</p>
+          <p style={{ fontSize:"11px", letterSpacing:"4px", textTransform:"uppercase", color:"#c8a96e" }}>{artist.location}</p>
         </div>
       </div>
 
@@ -1170,7 +1170,7 @@ function AdminPanel() {
                     {artist.photo_url && <img src={artist.photo_url} alt={artist.name} style={{ width:"60px", height:"60px", objectFit:"cover", borderRadius:"4px" }} />}
                     <div>
                       <h3 style={{ fontFamily:"Georgia, serif", fontSize:"22px", fontWeight:"700", margin:0 }}>{artist.name}</h3>
-                      <p style={{ color:"#a8a29a", fontSize:"12px", margin:"4px 0 0" }}>{artist.location}{artist.established ? ` · Est. ${artist.established}` : ''}</p>
+                      <p style={{ color:"#a8a29a", fontSize:"12px", margin:"4px 0 0" }}>{artist.location}</p>
                       <p style={{ color:"#a8a29a", fontSize:"12px", margin:"2px 0 0" }}>Genres: {(artist.genres||[]).join(', ')}</p>
                     </div>
                   </div>
