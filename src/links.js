@@ -221,7 +221,7 @@ export const SONGS = {
   falling: {
     title: 'Falling',
     spotify: 'https://open.spotify.com/track/6HxJveOoqGVL30BbC5Mc61',
-    cover: 'https://i.scdn.co/image/ab67616d0000b2739192a8b69428a1bf31343956',
+    cover: '/covers/falling.jpg',
   },
   'maybe-in-the-next-hour': {
     title: 'Maybe in the Next Hour',
