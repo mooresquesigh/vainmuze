@@ -258,7 +258,7 @@ function Home({ addToCart, cart }) {
             Basement<br/><em style={{ color:"#c8a96e" }}>Music</em>
           </h1>
           <p style={{ fontSize:"11px", letterSpacing:"4px", textTransform:"uppercase", color:"#c8a96e", marginBottom:"20px" }}>Written by VainMuze (Ali Saad)</p>
-          <p style={{ fontSize:"15px", lineHeight:"1.7", color:"#a8a29a", maxWidth:"460px", marginBottom:"48px" }}>Based in Portland, Oregon. Listen for free, or support with a small purchase.</p>
+          <p style={{ fontSize:"15px", lineHeight:"1.7", color:"#a8a29a", maxWidth:"460px", marginBottom:"48px" }}>{SALES_OPEN ? 'Based in Portland, Oregon. Listen for free, or support with a small purchase.' : 'Based in Portland, Oregon. Listen for free.'}</p>
           <div style={{ display:"flex", gap:"20px", flexWrap:"wrap" }}>
             <Link to="/store" style={{ padding:"14px 36px", background:"#c8a96e", color:"#060608", fontSize:"12px", letterSpacing:"3px", textTransform:"uppercase", textDecoration:"none", fontWeight:"bold" }}>Discover Music</Link>
             <Link to="/artist/signup" style={{ padding:"14px 36px", background:"transparent", border:"1px solid #c8a96e", color:"#c8a96e", fontSize:"12px", letterSpacing:"3px", textTransform:"uppercase", textDecoration:"none" }}>Share Your Music</Link>
@@ -461,7 +461,7 @@ function About() {
           <div>
             <p style={{ fontSize:"16px", lineHeight:"1.9", color:"#a8a29a", marginBottom:"24px" }}>I'm a songwriter in Portland, Oregon. I've been writing songs and chasing melodies for 26 years.</p>
             <p style={{ fontSize:"16px", lineHeight:"1.9", color:"#a8a29a", marginBottom:"24px" }}>Everything here is home-made: written, arranged and produced in Pro Tools in my basement. Mostly dark pop, blues and folk-blues, some cinematic pop, and the odd instrumental.</p>
-            <p style={{ fontSize:"16px", lineHeight:"1.9", color:"#a8a29a" }}>VainMuze is my artist name. This site is where you can hear the songs, and buy them straight from me.</p>
+            <p style={{ fontSize:"16px", lineHeight:"1.9", color:"#a8a29a" }}>VainMuze is my artist name. {SALES_OPEN ? 'This site is where you can hear the songs, and buy them straight from me.' : 'This site is where you can hear the songs.'}</p>
           </div>
           <div style={{ position:"relative" }}>
             <div style={{ position:"absolute", inset:"-16px", border:"1px solid rgba(200,169,110,0.2)", transform:"rotate(2deg)" }}></div>
